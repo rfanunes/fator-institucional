@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fator Inovação — Portfolio de Produtos e Soluções 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Base ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #ffffff; }
+
+/* ── Fator Brand Tokens (Manual de Identidade) ──
+   Azul:  RGB(0,56,132)  = #003884  | Pantone 287C
+   Cinza: RGB(91,91,95)  = #5B5B5F  | Pantone Cool Gray 11C
+   Tudo derivado dessas duas cores.                         */
+:root {
+  --blue:        #003884;
+  --blue-light:  #1a5199;  /* tint leve do azul oficial */
+  --blue-accent:  #6b94c2; /* tint claro para uso em fundo escuro */
+  --blue-soft:   #E9EEF5;  /* fundo suave derivado do azul */
+  --gray:        #5B5B5F;
+  --gray-light:  #8A8A8E;  /* tint do cinza oficial */
+  --gray-dark:   #3A3A3D;  /* shade do cinza oficial */
+  --ink:         #2A2A2E;  /* texto principal: cinza muito escuro */
+  --ink-sec:     #5B5B5F;  /* texto secundário = cinza oficial */
+  --ink-mut:     #8A8A8E;  /* texto terciário = tint do cinza */
+  --line:        #D8DBE0;
+  --line-soft:   #EDEEF1;
+  --surface:     #F6F7F9;
+  --dark-div:    #1E3A68;
+  --white:       #FFFFFF;
+  --green:       #2E7D52;  /* funcional: checks/sucesso, mais discreto */
+  --green-soft:  #ECF2EE;
+  --red:         #B85450;
+  --amber:       #B87D2F;
+}
+
+/* ── Slide Container ── */
+.deck { width: 100vw; height: 100vh; position: relative; }
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 1280px;
+  height: 720px;
+  margin: auto;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+  display: flex;
+  flex-direction: column;
+}
+.slide.active { opacity: 1; pointer-events: auto; }
+
+@media (min-width: 1px) {
+  .slide {
+    transform-origin: center center;
+    scale: var(--slide-scale, 1);
+  }
+}
+
+/* ── Dark Slide ── */
+.slide.dark {
+  background: var(--blue);
+  color: var(--white);
+}
+.slide.dark .kicker { color: var(--blue-accent); }
+.slide.dark .body-text { color: rgba(255,255,255,0.72); }
+.slide.dark .footer-line { background: var(--dark-div); }
+.slide.dark .footer-left { color: var(--blue-accent); }
+.slide.dark .footer-right { color: var(--blue-accent); }
+
+/* ── Light Slide ── */
+.slide.light {
+  background: var(--white);
+  color: var(--ink);
+}
+.slide.light .kicker { color: var(--blue); }
+.slide.light .body-text { color: var(--ink-sec); }
+.slide.light .footer-line { background: var(--line); }
+.slide.light .footer-left { color: var(--ink-mut); }
+.slide.light .footer-right { color: var(--blue); }
+
+/* ── Typography ── */
+.kicker {
+  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.slide.light .title { color: var(--blue); }
+.slide.dark .title { color: var(--white); }
+
+.subtitle {
+  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.slide.dark .subtitle { color: var(--blue-accent); }
+.slide.light .subtitle { color: var(--ink-sec); }
+
+.body-text {
+  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.label {
+  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mut);
+}
+
+.big-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1;
+  color: var(--blue);
+}
+
+/* ── Pill Tags ── */
+.pill {
+  display: inline-block;
+  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+.pill.dark-pill {
+  background: rgba(75,140,212,0.12);
+  color: var(--blue-accent);
+}
+.pill.green-pill {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 28px 24px;
+  position: relative;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 24px; right: 24px;
+  height: 2px;
+  background: var(--blue);
+  border-radius: 1px;
+}
+.card.dark-card {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.08);
+}
+.card.dark-card::before { background: var(--blue-accent); }
+.card.no-bar::before { display: none; }
+
+/* ── Layout ── */
+.slide-content {
+  flex: 1;
+  padding: 56px 72px 0;
+  display: flex;
+  flex-direction: column;
+}
+.slide-content.centered {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.row { display: flex; gap: 16px; }
+.col { flex: 1; }
+
+/* ── Footer ── */
+.slide-footer {
+  padding: 0 72px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  flex-shrink: 0;
+}
+.footer-line {
+  flex: 1;
+  height: 1px;
+}
+.footer-left, .footer-right {
+  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.footer-right { font-weight: 700; }
+.footer-page {
+  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-mut);
+  min-width: 20px;
+  text-align: right;
+}
+.slide.dark .footer-page { color: rgba(255,255,255,0.3); }
+
+/* ── Logo ── */
+.logo-light { height: 56px; width: auto; align-self: flex-start; flex-shrink: 0; object-fit: contain; }
+.logo-dark  { height: 56px; width: auto; align-self: flex-start; flex-shrink: 0; object-fit: contain; filter: brightness(0) invert(1); }
+
+/* ── Progress Bar ── */
+#progress {
+  position: fixed;
+  bottom: 0; left: 0;
+  height: 3px;
+  background: var(--blue-accent);
+  transition: width 0.4s ease;
+  z-index: 100;
+}
+
+/* ── Nav hint ── */
+#nav-hint {
+  position: fixed;
+  bottom: 16px; right: 24px;
+  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  z-index: 100;
+  pointer-events: none;
+  transition: opacity 3s ease;
+}
+
+/* ── Accent bar ── */
+.accent-bar {
+  width: 48px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--blue-light);
+}
+.slide.dark .accent-bar { background: var(--blue-accent); }
+
+/* ── Icon circles ── */
+.icon-circle {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.icon-circle svg { width: 22px; height: 22px; stroke: var(--blue); fill: none; stroke-width: 1.5; }
+
+.icon-circle.dark-icon {
+  background: rgba(75,140,212,0.1);
+}
+.icon-circle.dark-icon svg { stroke: var(--blue-accent); }
+
+/* ── Check items ── */
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+}
+.check-icon {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: rgba(0,56,132,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.check-icon svg { width: 12px; height: 12px; stroke: var(--blue); fill: none; stroke-width: 2.5; }
+
+.slide.dark .check-icon {
+  background: rgba(75,140,212,0.12);
+}
+.slide.dark .check-icon svg { stroke: var(--blue-accent); }
+
+/* ── Green check ── */
+.check-icon.green-check {
+  background: rgba(15,138,79,0.1);
+}
+.check-icon.green-check svg { stroke: var(--green); }
+
+/* ── Callout ── */
+.callout {
+  background: var(--blue-soft);
+  border: 1px solid #C0D4EA;
+  border-radius: 8px;
+  padding: 20px 24px;
+}
+.callout.dark-callout {
+  background: rgba(75,140,212,0.08);
+  border-color: rgba(75,140,212,0.15);
+}
+
+/* ── Mobile Responsive ── */
+@media (max-width: 840px) {
+  html, body {
+    overflow: auto;
+    overflow-x: hidden;
+    height: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .deck {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    scroll-snap-type: y proximity;
+  }
+
+  .slide {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    min-height: 100svh;
+    margin: 0;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none !important;
+    scale: 1 !important;
+    scroll-snap-align: start;
+    overflow: visible;
+  }
+
+  .slide-content {
+    padding: 32px 24px 0;
+    flex: 1;
+    min-height: 0;
+  }
+  .slide-content.centered {
+    padding: 48px 24px;
+    min-height: 100svh;
+    justify-content: center;
+  }
+
+  .slide-footer {
+    padding: 16px 24px 20px;
+    height: auto;
+  }
+
+  .title { font-size: 28px !important; }
+  .subtitle { font-size: 15px; }
+  .body-text { font-size: 14px; }
+  .kicker { font-size: 10px; }
+  .label { font-size: 10px; }
+  .big-number { font-size: 32px; }
+
+  .row { flex-direction: column; gap: 12px; }
+  .card { padding: 20px 16px; }
+  .logo-light { height: 44px; }
+  .logo-dark { height: 44px; }
+
+  .slide[data-slide="0"] .title { font-size: 28px !important; }
+  .slide[data-slide="0"] .slide-content { flex-direction: column !important; padding: 40px 24px !important; }
+  .slide[data-slide="0"] .slide-content > div:first-child { margin-right: 0 !important; margin-bottom: 24px; }
+  .slide[data-slide="0"] .slide-content > div:first-child img { height: 120px !important; }
+
+  .callout { padding: 16px; }
+  .pill { font-size: 10px; padding: 3px 10px; }
+
+  #progress { display: none; }
+  #nav-hint { display: none; }
+
+  .check-item { gap: 10px; padding: 6px 0; }
+  .icon-circle { width: 40px; height: 40px; }
+  .icon-circle svg { width: 18px; height: 18px; }
+
+  /* Overview grid: 2 columns on mobile */
+  .slide[data-slide="1"] div[style*="grid-template-columns: repeat(3"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  /* Side-by-side layouts: stack vertically */
+  .slide[data-slide="2"] > .slide-content > div[style*="display: flex; gap: 32px"],
+  .slide[data-slide="8"] > .slide-content > div[style*="display: flex; gap: 32px"] {
+    flex-direction: column !important;
+  }
+  .slide[data-slide="2"] > .slide-content > div[style*="display: flex; gap: 32px"] > div[style*="width: 280px"],
+  .slide[data-slide="8"] > .slide-content > div[style*="display: flex; gap: 32px"] > div[style*="width: 280px"] {
+    width: 100% !important;
+  }
+
+  /* Digitalização + Eleitoral split: stack */
+  .slide[data-slide="4"] .row { flex-direction: column !important; gap: 24px !important; }
+  .slide[data-slide="4"] div[style*="width: 1px; background: var(--line)"] {
+    width: 100% !important;
+    height: 1px !important;
+  }
+
+  /* Sinalização 3-column: stack */
+  .slide[data-slide="5"] .row[style*="flex-direction: row"] {
+    flex-direction: column !important;
+  }
+
+  /* Smart City grid: 2 columns on mobile */
+  .slide[data-slide="6"] div[style*="grid-template-columns: repeat(4"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+  .slide[data-slide="6"] div[style*="grid-column: span 2"] {
+    grid-column: span 2 !important;
+  }
+
+  /* Pisos 3-column: stack */
+  .slide[data-slide="7"] .row[style*="flex-direction: row"] {
+    flex-direction: column !important;
+  }
+
+  /* Pisos + Transf Digital pills: wrap tighter */
+  .slide[data-slide="7"] div[style*="display: flex; gap: 10px"] {
+    gap: 6px !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .slide-content { padding: 24px 16px 0; }
+  .slide-footer { padding: 12px 16px 16px; }
+  .title { font-size: 24px !important; }
+  .big-number { font-size: 28px; }
+  .card { padding: 16px 12px; }
+}
+
+@media print {
+  .slide { break-after: page; position: relative; opacity: 1 !important; pointer-events: auto !important; }
+  #progress, #nav-hint { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SLIDE 1 — COVER (dark) -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="slide light active" data-slide="0" style="position: relative;">
+  <div style="position: absolute; inset: 0; background: url('./assets/cover-bg.png') center/cover no-repeat;"></div>
+  <div class="slide-content centered" style="position: relative; z-index: 1; gap: 16px;">
+    <img src="./assets/logo.png" alt="Fator Inovação" style="height: 140px; width: auto; object-fit: contain; align-self: center; margin-bottom: 16px;">
+    <div class="kicker" style="margin-bottom: 4px;">Portfolio de Soluções 2026</div>
+    <div class="title" style="font-size: 50px; max-width: 750px; text-align: center;">Tecnologia e Inovação</div>
+    <div class="accent-bar" style="margin: 8px auto;"></div>
+  </div>
+  <div class="slide-footer">
+    <span class="footer-left" style="color: var(--gray);">Fator Inovação</span>
+    <div class="footer-line"></div>
+    <span class="footer-right" style="color: var(--blue);">fatorinovatec.com.br</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SLIDE 2 — OVERVIEW (light) -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="slide light" data-slide="1">
+  <div class="slide-content">
+    <img src="./assets/logo.png" alt="Fator Inovação" class="logo-light" style="margin-bottom: 24px;">
+    <div class="kicker" style="margin-bottom: 8px;">Nosso Portfolio</div>
+    <div class="title" style="font-size: 36px; margin-bottom: 28px;">Produtos e Soluções para o Governo</div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+      <div class="card no-bar" style="padding: 20px; display: flex; align-items: center; gap: 14px;">
+        <div class="icon-circle" style="width: 40px; height: 40px;">
+          <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div>
+          <div style="font-family: 'Space Grotesk'; font-weight: 600; font-size: 14px; color: var(--ink);">Reurb</div>
+          <div style="font-size: 11px; color: var(--ink-mut);">Regularização Fundiária</div>
+        </div>
+      </div>
+      <div class="card no-bar" style="padding: 20px; display: flex; align-items: center; gap: 14px;">
+        <div class="icon-circle" style="width: 40px; height: 40px;">
+          <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <div>
+          <div style="font-family: 'Space Grotesk'; font-weight: 600; font-size: 14px; color: var(--ink);">Dívida Ativa</div>
+          <div style="font-size: 11px; color: var(--ink-mut);">Recuperação de Receitas</div>
+        </div>
+      </div>
+      <div class="card no-bar" style="padding: 20px; display: flex; align-items: center; gap: 14px;">
+        <div class="icon-circle" style="width: 40px; height: 40px;">
+          <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div>
+          <div style="font-family: 'Space Grotesk'; font-weight: 600; font-size: 14px; color: var(--ink);">Digitalização</div>
+          <div style="font-size: 11px; color: var(--ink-mut);">Gestão de Documentos</div>
+        </div>
+      </div>
+      <div class="card no-bar" style="padding: 20px; display: flex; align-items: center; gap: 14px;">
+        <div class="icon-circle" style="width: 40px; height: 40px;">
+          <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        </div>
+        <div>
+          <div style="font-family: 'Space Grotesk'; font-weight: 600; font-size: 14px; color: var(--ink);">Inteligência Eleitoral</div>
+          <div style="font-size: 11px; color: var(--ink-mut);">Plataforma Estratégica</div>
+        </div>
+      </div>
+      <div class="card no-bar" style="padding: 20px; display: flex; align-items: center; gap: 14px;">
+        <div class="icon-circle" style="width: 40px; height: 40px;">
+          <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;"><polygon points="12 2 19 21 12 17 5 21 12 2"/></svg>
+        </div>
+        <div>
+          <div style="font-family: 'Space Grotesk'; font-weight: 600; font-size: 14px; color: var(--ink);">Sinalização</div>
+          <div style="font-size: 11px; color: var(--ink-mut);">Trânsito e Projetos Viários</div>
+        </div>
+      </div>
+      <div class="card no-bar" style="padding: 20px; display: flex; align-items: center; gap: 14px;">
+        <div class="icon-circle" style="width: 40px; height: 40px;">
+          <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 00-8 0v2"/></svg>
+        </div>
+        <div>
+          <div style="font-family: 'Space Grotesk'; font-weight: 600; font-size: 14px; color: var(--ink);">Smart City</div>
+          <div style="font-size: 11px; color: var(--ink-mut);">Cidades Inteligentes</div>
+        </div>
+      </div>
+      <div class="card no-bar" style="padding: 20px; display: flex; align-items: center; gap: 14px;">
+        <div class="icon-circle" style="width: 40px; height: 40px;">
+          <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </div>
+        <div>
+          <div style="font-family: 'Space Grotesk'; font-weight: 600; font-size: 14px; color: var(--ink);">Pisos Modulares</div>
+          <div style="font-size: 11px; color: var(--ink-mut);">Indoor, Outdoor e Kids</div>
+        </div>
+      </div>
+      <div class="card no-bar" style="padding: 20px; display: flex; align-items: center; gap: 14px;">
+        <div class="icon-circle" style="width: 40px; height: 40px;">
+          <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div>
+          <div style="font-family: 'Space Grotesk'; font-weight: 600; font-size: 14px; color: var(--ink);">Transformação Digital</div>
+          <div style="font-size: 11px; color: var(--ink-mut);">Inovação Governamental</div>
+        </div>
+      </div>
+      <div class="card no-bar" style="padding: 20px; display: flex; align-items: center; gap: 14px;">
+        <div class="icon-circle" style="width: 40px; height: 40px;">
+          <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;"><path d="M12 22c-4.97 0-9-2.24-9-5v-4c0-2.76 4.03-5 9-5s9 2.24 9 5v4c0 2.76-4.03 5-9 5z"/><path d="M12 8V2"/><path d="M8 4l4-2 4 2"/></svg>
+        </div>
+        <div>
+          <div style="font-family: 'Space Grotesk'; font-weight: 600; font-size: 14px; color: var(--ink);">Projetos Ambientais</div>
+          <div style="font-size: 11px; color: var(--ink-mut);">Plataforma YouX</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span class="footer-left">Fator Inovação</span>
+    <div class="footer-line"></div>
+    <span class="footer-right">fatorinovatec.com.br</span>
+    <span class="footer-page">02</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SLIDE 3 — REURB (light) -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="slide light" data-slide="2">
+  <div class="slide-content">
+    <img src="./assets/logo.png" alt="Fator Inovação" class="logo-light" style="margin-bottom: 24px;">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+      <span class="pill">01</span>
+      <div class="kicker">Regularização Fundiária</div>
+    </div>
+    <div class="title" style="font-size: 36px; margin-bottom: 24px;">Reurb — Regularização Fundiária Urbana</div>
+
+    <div style="display: flex; gap: 32px;">
+      <div style="flex: 1;">
+        <div class="body-text" style="margin-bottom: 20px; font-size: 14px;">
+          Solução completa que integra mão de obra capacitada, serviços de coleta e análise de dados e tecnologias para conduzir todo o ciclo de regularização fundiária, conectando interessados, técnicos, prefeituras e cartórios.
+        </div>
+        <div class="check-item">
+          <div class="check-icon green-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <div style="font-family: 'Barlow Semi Condensed'; font-weight: 600; font-size: 14px; color: var(--ink);">Integração geoespacial</div>
+            <div class="body-text" style="font-size: 13px;">Tecnologias geoespaciais para levantamento e análise de dados</div>
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-icon green-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <div style="font-family: 'Barlow Semi Condensed'; font-weight: 600; font-size: 14px; color: var(--ink);">Automação documental</div>
+            <div class="body-text" style="font-size: 13px;">Geração automatizada de peças técnicas e documentação para titulação</div>
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-icon green-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <div style="font-family: 'Barlow Semi Condensed'; font-weight: 600; font-size: 14px; color: var(--ink);">Ferramentas de gestão</div>
+            <div class="body-text" style="font-size: 13px;">Acompanhamento completo do ciclo de regularização</div>
+          </div>
+        </div>
+      </div>
+      <div style="width: 280px; flex-shrink: 0;">
+        <div class="callout" style="margin-bottom: 12px;">
+          <div class="label" style="margin-bottom: 8px; color: var(--blue);">Parceria</div>
+          <div style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 18px; color: var(--blue); margin-bottom: 4px;">Fator + YouX</div>
+          <div class="body-text" style="font-size: 12px;">Integração completa entre tecnologia e operação de campo</div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <span class="pill green-pill">Social</span>
+          <span class="pill green-pill">Ambiental</span>
+          <span class="pill green-pill">Econômico</span>
+          <span class="pill green-pill">Político</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span class="footer-left">Fator Inovação</span>
+    <div class="footer-line"></div>
+    <span class="footer-right">fatorinovatec.com.br</span>
+    <span class="footer-page">03</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SLIDE 4 — DÍVIDA ATIVA (dark) -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="slide dark" data-slide="3">
+  <div class="slide-content">
+    <img src="./assets/logo.png" alt="Fator Inovação" class="logo-dark" style="margin-bottom: 24px;">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+      <span class="pill dark-pill">02</span>
+      <div class="kicker">Dívida Ativa</div>
+    </div>
+    <div class="title" style="font-size: 34px; margin-bottom: 12px;">Recuperação da Dívida Ativa do Município</div>
+    <div class="subtitle" style="font-size: 15px; opacity: 0.6; margin-bottom: 28px; max-width: 800px;">Consiste em recuperação de dívidas públicas colaborando com o gestor público, com vistas a aumentar e recuperar as receitas próprias do Município e suas transferências governamentais, permitindo a consecução das finalidades públicas com eficiência.</div>
+
+    <div class="row" style="gap: 20px;">
+      <div class="card dark-card col" style="padding: 24px;">
+        <div style="font-family: 'Barlow Semi Condensed'; font-weight: 600; font-size: 14px; color: var(--white); margin-bottom: 8px;">Monitoramento</div>
+        <div class="body-text" style="font-size: 13px;">Acompanhamento contínuo dos valores devidos ao município, evitando prescrição e decadência</div>
+      </div>
+      <div class="card dark-card col" style="padding: 24px;">
+        <div style="font-family: 'Barlow Semi Condensed'; font-weight: 600; font-size: 14px; color: var(--white); margin-bottom: 8px;">Recadastramento</div>
+        <div class="body-text" style="font-size: 13px;">Atualização cadastral dos contribuintes com realização de acordos e acompanhamento</div>
+      </div>
+      <div class="card dark-card col" style="padding: 24px;">
+        <div style="font-family: 'Barlow Semi Condensed'; font-weight: 600; font-size: 14px; color: var(--white); margin-bottom: 8px;">Tecnologia</div>
+        <div class="body-text" style="font-size: 13px;">Softwares de levantamento e auditoria fiscal para apuração precisa da dívida ativa</div>
+      </div>
+    </div>
+
+    <div class="callout dark-callout" style="margin-top: 20px; font-size: 13px;">
+      <strong style="color: var(--blue-accent);">Resultado direto:</strong>
+      <span class="body-text" style="font-size: 13px;"> Aumento de receita para a prefeitura com rastreabilidade completa de débitos, acordos e prevenção contra prescrição.</span>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span class="footer-left">Fator Inovação</span>
+    <div class="footer-line"></div>
+    <span class="footer-right">fatorinovatec.com.br</span>
+    <span class="footer-page">04</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SLIDE 5 — DIGITALIZAÇÃO + INTELIGÊNCIA ELEITORAL (light) -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="slide light" data-slide="4">
+  <div class="slide-content">
+    <img src="./assets/logo.png" alt="Fator Inovação" class="logo-light" style="margin-bottom: 24px;">
+    <div class="kicker" style="margin-bottom: 8px;">Soluções Complementares</div>
+    <div class="title" style="font-size: 34px; margin-bottom: 28px;">Digitalização e Inteligência</div>
+
+    <div class="row" style="gap: 24px;">
+      <div class="col">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+          <span class="pill">03</span>
+          <div style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 18px; color: var(--blue);">Digitalização de Documentos</div>
+        </div>
+        <div class="body-text" style="font-size: 13px; margin-bottom: 16px;">Armazenamento seguro e gestão inteligente da informação com RPA e inteligência artificial.</div>
+        <div class="check-item">
+          <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="body-text" style="font-size: 13px;">Organização, digitalização e microfilmagem</div>
+        </div>
+        <div class="check-item">
+          <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="body-text" style="font-size: 13px;">Plano de classificação e tabela de temporalidade</div>
+        </div>
+        <div class="check-item">
+          <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="body-text" style="font-size: 13px;">Guarda física e digital com consultoria</div>
+        </div>
+      </div>
+      <div style="width: 1px; background: var(--line); flex-shrink: 0;"></div>
+      <div class="col">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+          <span class="pill">04</span>
+          <div style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 18px; color: var(--blue);">Inteligência Eleitoral</div>
+        </div>
+        <div class="body-text" style="font-size: 13px; margin-bottom: 16px;">Plataforma que organiza evidências e prioridades para decisão estratégica dentro de limites legais e éticos.</div>
+        <div class="check-item">
+          <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="body-text" style="font-size: 13px;">Mapa eleitoral inteligente e análise comparativa</div>
+        </div>
+        <div class="check-item">
+          <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="body-text" style="font-size: 13px;">Segmentação territorial e gestão de ações</div>
+        </div>
+        <div class="check-item">
+          <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="body-text" style="font-size: 13px;">Sala de situação com recomendações operacionais</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span class="footer-left">Fator Inovação</span>
+    <div class="footer-line"></div>
+    <span class="footer-right">fatorinovatec.com.br</span>
+    <span class="footer-page">05</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SLIDE 6 — SINALIZAÇÃO (light) -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="slide light" data-slide="5">
+  <div class="slide-content">
+    <img src="./assets/logo.png" alt="Fator Inovação" class="logo-light" style="margin-bottom: 24px;">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+      <span class="pill">05</span>
+      <div class="kicker">Sinalização</div>
+    </div>
+    <div class="title" style="font-size: 32px; margin-bottom: 24px;">Sinalização — Estudos de Trânsito e Projetos com Modelagem 360°</div>
+
+    <div style="display: flex; gap: 32px;">
+      <div style="flex: 1;">
+        <div class="body-text" style="font-size: 14px; margin-bottom: 20px;">Projetos completos com modelagem 360°, em conformidade com o CTB, CONTRAN, SENATRAN e Estatuto da Cidade.</div>
+
+        <div class="row" style="gap: 16px; flex-direction: row;">
+          <div style="flex: 1; padding: 16px 0; border-top: 2px solid var(--blue);">
+            <div style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 15px; color: var(--blue); margin-bottom: 6px;">Estudos</div>
+            <div class="body-text" style="font-size: 12px;">Viabilidade técnica, PGT, RIT, EIV/RIV</div>
+          </div>
+          <div style="flex: 1; padding: 16px 0; border-top: 2px solid var(--blue);">
+            <div style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 15px; color: var(--blue); margin-bottom: 6px;">Projetos</div>
+            <div class="body-text" style="font-size: 12px;">Sinalização horizontal, vertical, acessibilidade e projetos viários</div>
+          </div>
+          <div style="flex: 1; padding: 16px 0; border-top: 2px solid var(--blue);">
+            <div style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 15px; color: var(--blue); margin-bottom: 6px;">Modelagem 360°</div>
+            <div class="body-text" style="font-size: 12px;">Computação Gráfica InfraWorks/CAD para modelagem conceitual de projetos em 360°</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: 24px; font-size: 13px;">
+      <strong style="color: var(--blue);">Conformidade:</strong>
+      <span class="body-text" style="font-size: 13px;"> Todos os projetos seguem o Manual Brasileiro de Sinalização de Trânsito (MBST) com Anotação de Responsabilidade Técnica (ART).</span>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span class="footer-left">Fator Inovação</span>
+    <div class="footer-line"></div>
+    <span class="footer-right">fatorinovatec.com.br</span>
+    <span class="footer-page">06</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SLIDE 7 — SMART CITY (dark) -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="slide dark" data-slide="6">
+  <div class="slide-content">
+    <img src="./assets/logo.png" alt="Fator Inovação" class="logo-dark" style="margin-bottom: 24px;">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+      <span class="pill dark-pill">06</span>
+      <div class="kicker">Cidades Inteligentes</div>
+    </div>
+    <div class="title" style="font-size: 36px; margin-bottom: 12px;">Smart City — Cidades Inteligentes</div>
+    <div class="subtitle" style="font-size: 15px; opacity: 0.6; margin-bottom: 20px;">Conectando o Futuro</div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+      <div class="card dark-card" style="padding: 14px; text-align: center;">
+        <div style="font-size: 12px; font-weight: 600; color: white; margin-bottom: 3px;">INFOVIA</div>
+        <div style="font-size: 10px; color: rgba(255,255,255,0.5);">Rede de Fibra Ótica</div>
+      </div>
+      <div class="card dark-card" style="padding: 14px; text-align: center;">
+        <div style="font-size: 12px; font-weight: 600; color: white; margin-bottom: 3px;">PABX em Nuvem</div>
+        <div style="font-size: 10px; color: rgba(255,255,255,0.5);">Telefonia digital</div>
+      </div>
+      <div class="card dark-card" style="padding: 14px; text-align: center;">
+        <div style="font-size: 12px; font-weight: 600; color: white; margin-bottom: 3px;">Monitoramento Urbano</div>
+        <div style="font-size: 10px; color: rgba(255,255,255,0.5);">Vigilância e segurança</div>
+      </div>
+      <div class="card dark-card" style="padding: 14px; text-align: center;">
+        <div style="font-size: 12px; font-weight: 600; color: white; margin-bottom: 3px;">Semáforos Inteligentes</div>
+        <div style="font-size: 10px; color: rgba(255,255,255,0.5);">Controle de tráfego</div>
+      </div>
+      <div class="card dark-card" style="padding: 14px; text-align: center;">
+        <div style="font-size: 12px; font-weight: 600; color: white; margin-bottom: 3px;">Hidrômetros Inteligentes</div>
+        <div style="font-size: 10px; color: rgba(255,255,255,0.5);">Medição de consumo</div>
+      </div>
+      <div class="card dark-card" style="padding: 14px; text-align: center;">
+        <div style="font-size: 12px; font-weight: 600; color: white; margin-bottom: 3px;">Iluminação Pública</div>
+        <div style="font-size: 10px; color: rgba(255,255,255,0.5);">Inteligente</div>
+      </div>
+      <div class="card dark-card" style="padding: 14px; text-align: center;">
+        <div style="font-size: 12px; font-weight: 600; color: white; margin-bottom: 3px;">Ar Condicionado</div>
+        <div style="font-size: 10px; color: rgba(255,255,255,0.5);">Regulação de temperatura</div>
+      </div>
+      <div class="card dark-card" style="padding: 14px; text-align: center;">
+        <div style="font-size: 12px; font-weight: 600; color: white; margin-bottom: 3px;">Estacionamento</div>
+        <div style="font-size: 10px; color: rgba(255,255,255,0.5);">Inteligente</div>
+      </div>
+      <div class="card dark-card" style="padding: 14px; text-align: center;">
+        <div style="font-size: 12px; font-weight: 600; color: white; margin-bottom: 3px;">Refrigeradores</div>
+        <div style="font-size: 10px; color: rgba(255,255,255,0.5);">Saúde Municipal</div>
+      </div>
+      <div class="card dark-card" style="padding: 14px; text-align: center;">
+        <div style="font-size: 12px; font-weight: 600; color: white; margin-bottom: 3px;">Energia Limpa</div>
+        <div style="font-size: 10px; color: rgba(255,255,255,0.5);">Usina Fotovoltaica</div>
+      </div>
+      <div class="card dark-card" style="padding: 14px; text-align: center; grid-column: span 2;">
+        <div style="font-size: 12px; font-weight: 600; color: white; margin-bottom: 3px;">Plataforma de Geointeligência</div>
+        <div style="font-size: 10px; color: rgba(255,255,255,0.5);">IPTU Medição</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span class="footer-left">Fator Inovação</span>
+    <div class="footer-line"></div>
+    <span class="footer-right">fatorinovatec.com.br</span>
+    <span class="footer-page">07</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SLIDE 8 — PISOS + TRANSF. DIGITAL (light) -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="slide light" data-slide="7">
+  <div class="slide-content">
+    <img src="./assets/logo.png" alt="Fator Inovação" class="logo-light" style="margin-bottom: 24px;">
+    <div class="kicker" style="margin-bottom: 8px;">Soluções Complementares</div>
+    <div class="title" style="font-size: 34px; margin-bottom: 28px;">Pisos Modulares e Transformação Digital</div>
+
+    <div class="row" style="gap: 24px;">
+      <div class="col">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+          <span class="pill">07</span>
+          <div style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 18px; color: var(--blue);">Pisos Modulares</div>
+        </div>
+        <div class="row" style="gap: 12px; flex-direction: row;">
+          <div class="card no-bar col" style="padding: 18px; text-align: center;">
+            <div style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 15px; color: var(--blue); margin-bottom: 4px;">Indoor</div>
+            <div class="body-text" style="font-size: 11px;">Piso oficial de ligas profissionais de futsal no Brasil e Europa</div>
+          </div>
+          <div class="card no-bar col" style="padding: 18px; text-align: center;">
+            <div style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 15px; color: var(--blue); margin-bottom: 4px;">Outdoor</div>
+            <div class="body-text" style="font-size: 11px;">Resistente a variações climáticas para ambientes abertos</div>
+          </div>
+          <div class="card no-bar col" style="padding: 18px; text-align: center;">
+            <div style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 15px; color: var(--blue); margin-bottom: 4px;">Kids</div>
+            <div class="body-text" style="font-size: 11px;">Composto antibacteriano para espaços infantis customizados</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line);">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+        <span class="pill">08</span>
+        <div style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 18px; color: var(--blue);">Transformação Digital para Governo</div>
+      </div>
+      <div class="body-text" style="font-size: 13px; margin-bottom: 12px;">Adotar novas tecnologias e transformar a forma como os projetos entregam valor aos clientes e às partes interessadas. Usar ferramentas, metodologias e tecnologia para entregar valor a todos os envolvidos.</div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <span class="pill">Automatização de Processos</span>
+        <span class="pill">Análise de Dados</span>
+        <span class="pill">Inovação</span>
+        <span class="pill">Escalabilidade</span>
+        <span class="pill">Otimização de Recursos</span>
+        <span class="pill">Eficiência Operacional</span>
+        <span class="pill">Melhoria na Tomada de Decisão</span>
+        <span class="pill">Agilidade e Flexibilidade</span>
+        <span class="pill">Redução de Custos</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span class="footer-left">Fator Inovação</span>
+    <div class="footer-line"></div>
+    <span class="footer-right">fatorinovatec.com.br</span>
+    <span class="footer-page">08</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SLIDE 9 — PROJETOS AMBIENTAIS (light) -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="slide light" data-slide="8">
+  <div class="slide-content">
+    <img src="./assets/logo.png" alt="Fator Inovação" class="logo-light" style="margin-bottom: 24px;">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+      <span class="pill">09</span>
+      <div class="kicker">Meio Ambiente</div>
+    </div>
+    <div class="title" style="font-size: 36px; margin-bottom: 24px;">Projetos Ambientais</div>
+
+    <div style="display: flex; gap: 32px;">
+      <div style="flex: 1;">
+        <div class="body-text" style="margin-bottom: 20px; font-size: 14px;">
+          Em parceria com a YouX Tecnologia, a Fator oferece plataforma integrada para gestão ambiental municipal, resolvendo os principais desafios de monitoramento, regularização e fiscalização do meio ambiente.
+        </div>
+        <div class="check-item">
+          <div class="check-icon green-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <div style="font-family: 'Barlow Semi Condensed'; font-weight: 600; font-size: 14px; color: var(--ink);">Monitoramento hídrico em tempo real</div>
+            <div class="body-text" style="font-size: 13px;">Qualidade da água com alertas automáticos e relatórios de conformidade ambiental</div>
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-icon green-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <div style="font-family: 'Barlow Semi Condensed'; font-weight: 600; font-size: 14px; color: var(--ink);">Regularização florestal inteligente</div>
+            <div class="body-text" style="font-size: 13px;">Diagnóstico automatizado de propriedades rurais com geração de planos de regularização</div>
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-icon green-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <div style="font-family: 'Barlow Semi Condensed'; font-weight: 600; font-size: 14px; color: var(--ink);">Fiscalização por satélite e denúncias</div>
+            <div class="body-text" style="font-size: 13px;">Detecção de supressão vegetal em até 5 dias com canal de denúncias rastreável</div>
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-icon green-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div>
+            <div style="font-family: 'Barlow Semi Condensed'; font-weight: 600; font-size: 14px; color: var(--ink);">Gestão de projetos e capacitação</div>
+            <div class="body-text" style="font-size: 13px;">Controle centralizado com prestação de contas automática e trilhas de formação</div>
+          </div>
+        </div>
+      </div>
+      <div style="width: 280px; flex-shrink: 0;">
+        <div class="callout" style="margin-bottom: 12px;">
+          <div class="label" style="margin-bottom: 8px; color: var(--blue);">Parceria</div>
+          <div style="font-family: 'Space Grotesk'; font-weight: 700; font-size: 18px; color: var(--blue); margin-bottom: 4px;">Fator + YouX</div>
+          <div class="body-text" style="font-size: 12px;">Plataforma completa com 6 módulos integrados para gestão ambiental</div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <span class="pill green-pill">Recursos Hídricos</span>
+          <span class="pill green-pill">Cobertura Florestal</span>
+          <span class="pill green-pill">Capacitação</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span class="footer-left">Fator Inovação</span>
+    <div class="footer-line"></div>
+    <span class="footer-right">fatorinovatec.com.br</span>
+    <span class="footer-page">09</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SLIDE 12 — CTA (dark) -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="slide dark" data-slide="9">
+  <div class="slide-content centered" style="gap: 24px;">
+    <img src="./assets/logo.png" alt="Fator Inovação" class="logo-dark" style="height: 180px; margin-bottom: 16px; align-self: center;">
+    <div class="subtitle" style="font-size: 14px; opacity: 0.5; margin-bottom: 4px;">www.fatorinovatec.com.br</div>
+    <div class="accent-bar" style="margin: 8px auto;"></div>
+    <div class="title" style="font-size: 32px; max-width: 700px;">Agende uma reunião de apresentação</div>
+
+    <div style="display: flex; gap: 32px; margin-top: 36px; align-items: center;">
+      <div style="text-align: center;">
+        <div style="font-family: 'Barlow Semi Condensed'; font-weight: 600; font-size: 11px; color: var(--blue-accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px;">Contato</div>
+        <div style="font-family: 'Barlow Semi Condensed'; font-weight: 500; font-size: 16px; color: var(--white);">Marcio Santos</div>
+      </div>
+      <div style="width: 1px; height: 36px; background: var(--dark-div);"></div>
+      <div style="text-align: center;">
+        <div style="font-family: 'Barlow Semi Condensed'; font-weight: 600; font-size: 11px; color: var(--blue-accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px;">Telefone</div>
+        <div style="font-family: 'Barlow Semi Condensed'; font-weight: 500; font-size: 16px; color: var(--white);">+55 11 99130-5777</div>
+      </div>
+      <div style="width: 1px; height: 36px; background: var(--dark-div);"></div>
+      <div style="text-align: center;">
+        <div style="font-family: 'Barlow Semi Condensed'; font-weight: 600; font-size: 11px; color: var(--blue-accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px;">Site</div>
+        <div style="font-family: 'Barlow Semi Condensed'; font-weight: 500; font-size: 16px; color: var(--white);">fatorinovatec.com.br</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .deck -->
+
+<div id="progress"></div>
+<div id="nav-hint">Setas &#8592; &#8594; ou clique para navegar</div>
+
+<script>
+(() => {
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+  const progress = document.getElementById('progress');
+  const hint = document.getElementById('nav-hint');
+
+  function isMobile() { return window.innerWidth <= 840; }
+
+  function go(n) {
+    if (isMobile() || n < 0 || n >= total) return;
+    slides[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    if (progress) progress.style.width = ((current + 1) / total * 100) + '%';
+    if (current > 0 && hint) hint.style.opacity = '0';
+  }
+
+  function scaleSlides() {
+    if (isMobile()) {
+      document.documentElement.style.removeProperty('--slide-scale');
+      slides.forEach(s => s.classList.add('active'));
+    } else {
+      const sw = window.innerWidth / 1280;
+      const sh = window.innerHeight / 720;
+      const s = Math.min(sw, sh);
+      document.documentElement.style.setProperty('--slide-scale', s);
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    if (isMobile()) return;
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(current + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+    if (e.key === 'Home') { e.preventDefault(); go(0); }
+    if (e.key === 'End') { e.preventDefault(); go(total - 1); }
+  });
+
+  document.addEventListener('click', e => {
+    if (isMobile()) return;
+    if (e.target.closest('a, button, details')) return;
+    e.clientX > window.innerWidth / 2 ? go(current + 1) : go(current - 1);
+  });
+
+  // Touch swipe (desktop-like experience on tablets)
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (isMobile()) return;
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) diff > 0 ? go(current + 1) : go(current - 1);
+  });
+
+  window.addEventListener('resize', scaleSlides);
+  scaleSlides();
+  if (!isMobile()) go(0);
+})();
+</script>
+</body>
+</html>
